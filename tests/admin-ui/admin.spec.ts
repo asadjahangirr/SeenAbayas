@@ -589,7 +589,7 @@ test("homepage choices, colours and hover effects apply to an open visitor sessi
   await visitor.close();
 });
 
-test("published price changes refresh an open saved bag without a manual reload", async ({
+test("product discounts update the storefront and an open saved bag and can be cleared", async ({
   page,
   browser,
 }) => {
@@ -604,21 +604,33 @@ test("published price changes refresh an open saved bag without a manual reload"
   await expect(shop.locator("main .bag-subtotal strong")).toHaveText("£75.00");
   await signIn(page);
   await page.goto("/admin/products");
-  await page
-    .locator(".admin-product-row")
-    .first()
-    .getByRole("button", { name: "Edit", exact: true })
-    .click();
-  await page.getByLabel("Price (£)", { exact: true }).fill("88.49");
-  await page
-    .getByRole("button", { name: "Save & show in store", exact: true })
-    .click();
-  await expect(
-    page.getByText("Product saved. It is visible", { exact: false }),
-  ).toBeVisible();
-  await expect(shop.locator("main .bag-subtotal strong")).toHaveText("£88.49", {
+  const edit = page.locator(".admin-product-row").first().getByRole("button", { name: "Edit", exact: true });
+  const discount = page.getByLabel("Discount (%)", { exact: true });
+  const save = page.getByRole("button", { name: "Save & show in store", exact: true });
+  await edit.click();
+  await page.getByLabel("Price (£)", { exact: true }).fill("80.04");
+  await discount.fill("12.5");
+  await expect(page.locator("#product-discount-help")).toHaveText("Sale price £70.04");
+  await save.click();
+  await expect(page.getByText("Product saved. It is visible", { exact: false })).toBeVisible();
+  await expect(shop.locator("main .bag-subtotal strong")).toHaveText("£70.04", {
     timeout: 15000,
   });
+  const product = await visitor.newPage();
+  await product.goto("/collection/design-01");
+  await expect(product.locator(".piece-price s")).toHaveText("£80.04");
+  await expect(product.locator(".piece-price")).toContainText("£70.04");
+  await expect(product.locator(".piece-price").getByText("12.5% off", { exact: true })).toBeVisible();
+  await product.goto("/collection");
+  await expect(product.locator(".catalog-card__price").getByText("12.5% off", { exact: true })).toBeVisible();
+
+  await edit.click();
+  await expect(discount).toHaveValue("12.5");
+  await discount.fill("");
+  await save.click();
+  await expect(shop.locator("main .bag-subtotal strong")).toHaveText("£80.04", { timeout: 15000 });
+  await product.goto("/collection/design-01");
+  await expect(product.locator(".piece-price")).toHaveText("£80.04");
   await visitor.close();
 });
 

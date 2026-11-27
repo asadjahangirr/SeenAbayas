@@ -954,8 +954,7 @@
     "text": "Contact customer care",
     "groups": [
       "checkout · order-confirmation",
-      "content · policy-page",
-      "returns-exchanges"
+      "content · policy-page"
     ]
   },
   {
@@ -2645,8 +2644,7 @@
   {
     "text": "Timeless modesty. Effortless elegance.",
     "groups": [
-      "our-story",
-      "returns-exchanges"
+      "our-story"
     ]
   },
   {
@@ -3016,6 +3014,24 @@
     ]
   },
   {
+    "text": "% off",
+    "groups": [
+      "product · product-price"
+    ]
+  },
+  {
+    "text": "Regular price",
+    "groups": [
+      "product · product-price"
+    ]
+  },
+  {
+    "text": "Sale price",
+    "groups": [
+      "product · product-price"
+    ]
+  },
+  {
     "text": "— Out of stock",
     "groups": [
       "product · product-purchase"
@@ -3120,37 +3136,25 @@
     ]
   },
   {
-    "text": " or email ",
+    "text": " within 14 days of receiving your order, quoting your order number. You will then have a further 14 days to return your item.",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "All exchanges are subject to stock availability.",
+    "text": "All items must be:",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "All original tags must remain attached.",
+    "text": "At SEEN ABAYAS, we offer a 14-day return policy from the date you receive your order.",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "At SEEN ABAYAS, we want you to feel confident and happy with every purchase. We kindly ask that you review our returns and exchanges policy before placing your order.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Customers are responsible for exchange postage costs unless the item is faulty or incorrect.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Customers are responsible for return postage costs for change-of-mind returns.",
+    "text": "contact us",
     "groups": [
       "returns-exchanges"
     ]
@@ -3162,85 +3166,19 @@
     ]
   },
   {
-    "text": "Eligible refunds will be issued to your original payment method, including standard outbound delivery charges where required by law, within 14 days of receiving your return or evidence that it has been sent back, whichever is earlier.",
+    "text": "Free from makeup, perfume, stains and signs of wear.",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "Exchanges",
+    "text": "Nothing in this policy affects your statutory consumer rights.",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "Faulty or Incorrect Items",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "For eligible online purchases, you have the right to cancel your order within 14 days of receiving it, without providing a reason.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "How to Request an Exchange or Return",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "If you receive an item that is faulty, damaged or incorrect, please contact us with your order number and photographs of the issue.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Important Information",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Items must be free from perfume, makeup marks, stains and other signs of wear.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Items must be unworn, unwashed and in their original condition, apart from reasonable inspection or trying on.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Items returned with signs of wear, washing, damage or handling beyond what is necessary to inspect them may be subject to a reduction in refund value where legally permitted.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Once you notify us of your cancellation, you have a further 14 days to return your item.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Personalised or made-to-measure items may be excluded from change-of-mind cancellation rights where the relevant legal exception applies.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Please contact our customer care team through the contact details provided on our website, including your order number and the item you wish to return or exchange.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "Proof of purchase must be provided.",
+    "text": "Once your return has been received and inspected, eligible refunds will be issued to your original payment method within the statutory timeframe.",
     "groups": [
       "returns-exchanges"
     ]
@@ -3252,13 +3190,43 @@
     ]
   },
   {
-    "text": "Refunds & Cancellations",
+    "text": "Refunds",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "Return address",
+    "text": "Return Conditions",
+    "groups": [
+      "returns-exchanges"
+    ]
+  },
+  {
+    "text": "Return postage costs are the responsibility of the customer unless the item is faulty or incorrect.",
+    "groups": [
+      "returns-exchanges"
+    ]
+  },
+  {
+    "text": "Return Process",
+    "groups": [
+      "returns-exchanges"
+    ]
+  },
+  {
+    "text": "Returned in their original packaging where possible.",
+    "groups": [
+      "returns-exchanges"
+    ]
+  },
+  {
+    "text": "Returned with all original tags attached.",
+    "groups": [
+      "returns-exchanges"
+    ]
+  },
+  {
+    "text": "SEEN ABAYAS' 14-day returns policy, return conditions and refund information.",
     "groups": [
       "returns-exchanges"
     ]
@@ -3270,61 +3238,19 @@
     ]
   },
   {
-    "text": "The exchange conditions above do not remove eligible online cancellation or faulty-goods rights. You may send a clear cancellation statement by email or use the optional form below. You do not have to request an exchange first or give a reason to exercise an eligible cancellation right.",
+    "text": "To request a return, please ",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "The return address is being confirmed. Please contact us for instructions before posting an item.",
+    "text": "Unworn, unwashed and in their original condition.",
     "groups": [
       "returns-exchanges"
     ]
   },
   {
-    "text": "The supplied SEEN ABAYAS returns and exchanges policy, cancellation information and customer care contact details.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "This policy does not affect your statutory rights.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "To qualify for an exchange:",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "We are happy to offer exchanges within 14 days of receiving your order, subject to availability.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "We encourage customers to request an exchange where possible. However, your statutory consumer rights remain unaffected.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "We strongly recommend using a tracked postal service and retaining your proof of postage.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "We will assist you in accordance with your statutory consumer rights, including providing a refund, replacement or other appropriate remedy where required.",
-    "groups": [
-      "returns-exchanges"
-    ]
-  },
-  {
-    "text": "We will provide you with the relevant return instructions.",
+    "text": "We reserve the right to make deductions where items have been handled beyond what is necessary to inspect or try them on.",
     "groups": [
       "returns-exchanges"
     ]

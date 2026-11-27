@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { CollectionPiece } from "@/data/collection";
 import { assetPath } from "@/lib/cms/model";
+import { maxProductDiscount, salePricePence } from "./pricing";
 
 const variant = z.object({
   id: z.uuid(),
@@ -14,13 +15,20 @@ export const catalogRowSchema = z.object({
   name: z.string().trim().min(1).max(150),
   description: z.string().trim().min(1).max(2000),
   price_pence: z.number().int().min(1).max(99_999_999),
+  sale: z.object({
+    regular_price_pence: z.number().int().min(1).max(99_999_999),
+    discount_percent: z.number().min(0.01).max(maxProductDiscount).multipleOf(0.01),
+  }).strict().optional(),
   currency: z.literal("GBP"),
   variants: z.array(variant).min(1),
   photos: z.array(z.object({ src: assetPath, label: z.string().max(150), alt: z.string().min(1).max(300) }).strict()).max(12).optional(),
   tone: z.string().max(80).optional(),
   category: z.string().max(100).optional(),
   category_name: z.string().max(150).optional(),
-}).strict();
+}).strict().refine(({ price_pence, sale }) =>
+  !sale || (price_pence < sale.regular_price_pence &&
+    price_pence === salePricePence(sale.regular_price_pence, sale.discount_percent)),
+);
 
 export type CatalogRow = z.infer<typeof catalogRowSchema>;
 
@@ -53,6 +61,7 @@ export function mapCatalogRows(input: unknown, photography: CollectionPiece[]): 
       productId: row.product_id,
       description: row.description,
       pricePence: row.price_pence,
+      ...(row.sale && { sale: { regularPricePence: row.sale.regular_price_pence, discountPercent: row.sale.discount_percent } }),
       currency: row.currency,
       variants: row.variants.map((item) => ({ id: item.id, sizeLabel: item.size_label, available: item.available })),
     } });

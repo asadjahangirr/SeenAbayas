@@ -8,7 +8,7 @@ import Link from "@/components/cms/link";
 
 import { ButtonLink } from "@/components/ui/button";
 import { pieceHref, type CollectionPiece } from "@/data/collection";
-import { formatGbp } from "@/lib/money";
+import { ProductPrice } from "@/components/product/product-price";
 import { useSiteDocument } from "@/components/cms/content-provider";
 
 export function FeaturedCollection({ pieces: collectionPieces }: { pieces: CollectionPiece[] }) {
@@ -33,7 +33,7 @@ export function FeaturedCollection({ pieces: collectionPieces }: { pieces: Colle
                 <Image src={piece.photos[0].src} alt={piece.photos[0].alt} fill sizes="(min-width: 1440px) 320px, (min-width: 768px) 24vw, 48vw" />
                 <span className="collection-card__overlay" aria-hidden="true"><span><Copy text={"Discover this piece"} /></span><ArrowUpRight size={19} strokeWidth={1.2} /></span>
               </span>
-              <span className="collection-card__caption"><span><Copy text={piece.visualLabel} />{piece.commerce && <span className="collection-card__price"><Copy text={formatGbp(piece.commerce.pricePence)} /></span>}</span><ArrowUpRight size={17} strokeWidth={1.3} aria-hidden="true" /></span>
+              <span className="collection-card__caption"><span><Copy text={piece.visualLabel} />{piece.commerce && <span className="collection-card__price"><ProductPrice {...piece.commerce} /></span>}</span><ArrowUpRight size={17} strokeWidth={1.3} aria-hidden="true" /></span>
             </Link>
           </article>
         ))}

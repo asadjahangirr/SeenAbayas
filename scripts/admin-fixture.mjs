@@ -32,6 +32,7 @@ for (const file of [
   "20261023000400_checkout_coupons.sql",
   "20261023000200_admin_workspace.sql",
   "20261023000500_admin_permissions.sql",
+  "20261127000100_product_discounts.sql",
 ])
   await db.exec(await readFile(`supabase/migrations/${file}`, "utf8"));
 await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,'owner@example.test',now())", [owner]);
@@ -96,9 +97,11 @@ const rpc = {
   get_site_document: [],
   get_storefront_state: [],
   get_storefront_catalog_v2: [],
+  get_storefront_catalog_v3: [],
   admin_save_site: ["document", "expected_version", "publish"],
   admin_restore_site: ["target_version", "expected_version"],
   admin_save_product: ["product", "expected_updated_at"],
+  admin_save_product_v2: ["product", "expected_updated_at"],
   admin_delete_product: ["product_id", "expected_updated_at"],
   admin_bulk_products: ["ids", "operation", "quantity"],
   admin_save_record: ["record_kind", "record_id", "data", "expected_version"],

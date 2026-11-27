@@ -1,7 +1,6 @@
 
 import { CmsAnchor } from "@/components/cms/anchor";
 import { pageMetadata } from "@/lib/cms/metadata";
-import { getPolicySettings } from "@/lib/cms/policies";
 
 import { Copy } from "@/components/cms/content-provider";
 import type { Metadata } from "next";
@@ -12,18 +11,57 @@ import { PolicyPage } from "@/components/content/policy-page";
 import { store } from "@/config/store";
 import { makeCancellationForm, policyRobots } from "@/lib/policies";
 
-const baseMetadata: Metadata = { title: "Returns & Exchanges", description: "The supplied SEEN ABAYAS returns and exchanges policy, cancellation information and customer care contact details.", robots: policyRobots };
+const baseMetadata: Metadata = { title: "Returns & Exchanges", description: "SEEN ABAYAS' 14-day returns policy, return conditions and refund information.", robots: policyRobots };
 
-export default async function ReturnsPage() {
-  const policySettings = await getPolicySettings();
-  return <PolicyPage title="Returns & Exchanges" introduction={<p><Copy text={"At SEEN ABAYAS, we want you to feel confident and happy with every purchase. We kindly ask that you review our returns and exchanges policy before placing your order."} /></p>} sections={[
-    { id: "exchanges", title: "Exchanges", content: <><p><Copy text={"We are happy to offer exchanges within 14 days of receiving your order, subject to availability."} /></p><p><Copy text={"To qualify for an exchange:"} /></p><ul><li><Copy text={"Items must be unworn, unwashed and in their original condition, apart from reasonable inspection or trying on."} /></li><li><Copy text={"All original tags must remain attached."} /></li><li><Copy text={"Items must be free from perfume, makeup marks, stains and other signs of wear."} /></li><li><Copy text={"Proof of purchase must be provided."} /></li></ul><p><Copy text={"Customers are responsible for exchange postage costs unless the item is faulty or incorrect."} /></p><p><Copy text={"All exchanges are subject to stock availability."} /></p></> },
-    { id: "refunds-cancellations", title: "Refunds & Cancellations", content: <><p><Copy text={"We encourage customers to request an exchange where possible. However, your statutory consumer rights remain unaffected."} /></p><p><Copy text={"For eligible online purchases, you have the right to cancel your order within 14 days of receiving it, without providing a reason."} /></p><p><Copy text={"Once you notify us of your cancellation, you have a further 14 days to return your item."} /></p><p><Copy text={"Eligible refunds will be issued to your original payment method, including standard outbound delivery charges where required by law, within 14 days of receiving your return or evidence that it has been sent back, whichever is earlier."} /></p><p><Copy text={"Customers are responsible for return postage costs for change-of-mind returns."} /></p></> },
-    { id: "faulty-items", title: "Faulty or Incorrect Items", content: <><p><Copy text={"If you receive an item that is faulty, damaged or incorrect, please contact us with your order number and photographs of the issue."} /></p><p><Copy text={"We will assist you in accordance with your statutory consumer rights, including providing a refund, replacement or other appropriate remedy where required."} /></p></> },
-    { id: "request-return", title: "How to Request an Exchange or Return", content: <><p><Copy text={"Please contact our customer care team through the contact details provided on our website, including your order number and the item you wish to return or exchange."} /></p><p><Copy text={"We will provide you with the relevant return instructions."} /></p><p><Copy text={"We strongly recommend using a tracked postal service and retaining your proof of postage."} /></p><p><Link href="/contact"><Copy text={"Contact customer care"} /></Link><Copy text={" or email "} /><CmsAnchor href={`mailto:${store.supportEmail}`}><Copy text={store.supportEmail} /></CmsAnchor><Copy text={"."} /></p><div className="policy-callout"><h3><Copy text={"Return address"} /></h3><p className="policy-address"><Copy text={policySettings.business.returnsAddress || "The return address is being confirmed. Please contact us for instructions before posting an item."} /></p></div></> },
-    { id: "important-information", title: "Important Information", content: <><p><Copy text={"Items returned with signs of wear, washing, damage or handling beyond what is necessary to inspect them may be subject to a reduction in refund value where legally permitted."} /></p><p><Copy text={"Personalised or made-to-measure items may be excluded from change-of-mind cancellation rights where the relevant legal exception applies."} /></p><p><Copy text={"This policy does not affect your statutory rights."} /></p><p><Copy text={"Thank you for shopping with SEEN ABAYAS."} /></p><p><Copy text={"Timeless modesty. Effortless elegance."} /></p></> },
-    { id: "cancellation-form", title: "Your cancellation request", content: <><p><Copy text={"The exchange conditions above do not remove eligible online cancellation or faulty-goods rights. You may send a clear cancellation statement by email or use the optional form below. You do not have to request an exchange first or give a reason to exercise an eligible cancellation right."} /></p><p><Copy text={"You can notify us at "} /><CmsAnchor href={`mailto:${store.supportEmail}?subject=Cancellation%20request`}><Copy text={store.supportEmail} /></CmsAnchor><Copy text={". This form is not a requirement to cancel and does not submit anything automatically."} /></p><CmsAnchor className="text-link" href="/returns-exchanges/cancellation-form" download="seen-cancellation-form.txt"><Copy text={"Download cancellation form"} /><Download size={16} strokeWidth={1.3} aria-hidden="true" /></CmsAnchor><details className="cancellation-disclosure"><summary><Copy text={"Read the cancellation form"} /></summary><pre className="cancellation-template"><Copy text={makeCancellationForm()} /></pre></details></> },
-  ]} />;
+export default function ReturnsPage() {
+  return (
+    <PolicyPage
+      title="Returns & Exchanges"
+      introduction={<p><Copy text={"At SEEN ABAYAS, we offer a 14-day return policy from the date you receive your order."} /></p>}
+      sections={[
+        {
+          id: "return-conditions",
+          title: "Return Conditions",
+          content: <>
+            <p><Copy text={"All items must be:"} /></p>
+            <ul>
+              <li><Copy text={"Unworn, unwashed and in their original condition."} /></li>
+              <li><Copy text={"Free from makeup, perfume, stains and signs of wear."} /></li>
+              <li><Copy text={"Returned with all original tags attached."} /></li>
+              <li><Copy text={"Returned in their original packaging where possible."} /></li>
+            </ul>
+          </>,
+        },
+        {
+          id: "request-return",
+          title: "Return Process",
+          content: <>
+            <p><Copy text={"To request a return, please "} /><Link href="/contact"><Copy text={"contact us"} /></Link><Copy text={" within 14 days of receiving your order, quoting your order number. You will then have a further 14 days to return your item."} /></p>
+            <p><Copy text={"Return postage costs are the responsibility of the customer unless the item is faulty or incorrect."} /></p>
+          </>,
+        },
+        {
+          id: "refunds",
+          title: "Refunds",
+          content: <>
+            <p><Copy text={"Once your return has been received and inspected, eligible refunds will be issued to your original payment method within the statutory timeframe."} /></p>
+            <p><Copy text={"We reserve the right to make deductions where items have been handled beyond what is necessary to inspect or try them on."} /></p>
+            <p><Copy text={"Nothing in this policy affects your statutory consumer rights."} /></p>
+            <p><Copy text={"Thank you for shopping with SEEN ABAYAS."} /></p>
+          </>,
+        },
+        {
+          id: "cancellation-form",
+          title: "Your cancellation request",
+          content: <>
+            <p><Copy text={"You can notify us at "} /><CmsAnchor href={`mailto:${store.supportEmail}?subject=Cancellation%20request`}><Copy text={store.supportEmail} /></CmsAnchor><Copy text={". This form is not a requirement to cancel and does not submit anything automatically."} /></p>
+            <CmsAnchor className="text-link" href="/returns-exchanges/cancellation-form" download="seen-cancellation-form.txt"><Copy text={"Download cancellation form"} /><Download size={16} strokeWidth={1.3} aria-hidden="true" /></CmsAnchor>
+            <details className="cancellation-disclosure"><summary><Copy text={"Read the cancellation form"} /></summary><pre className="cancellation-template"><Copy text={makeCancellationForm()} /></pre></details>
+          </>,
+        },
+      ]}
+    />
+  );
 }
 
 export async function generateMetadata(): Promise<Metadata> { return pageMetadata(baseMetadata); }

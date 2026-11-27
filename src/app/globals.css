@@ -241,6 +241,8 @@ main:focus { outline: none; }
 .collection-card__caption { display: flex; justify-content: space-between; align-items: start; gap: 8px; min-height: 44px; padding-top: 12px; font-size: 12px; line-height: 1.5; }
 .collection-card__caption svg { flex-shrink: 0; }
 .collection-card__price { display: block; margin-top: 7px; font-size: 12px; }
+.product-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.product-price__discount { padding: 2px 6px; border: 1px solid currentColor; font-size: max(12px, 0.7em); font-weight: 600; white-space: nowrap; }
 .collection-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px; }
 .collection-empty { padding-block: 32px; color: var(--secondary-text); font-size: 14px; }
 .catalog-error { min-height: 50dvh; padding-block: 64px; }

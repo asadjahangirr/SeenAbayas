@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { revealHomeNavigation } from "./helpers/navigation";
@@ -29,10 +28,25 @@ for (const width of [320, 768, 1440]) for (const route of routes) {
 
 test("returns preserves the supplied policy and offers an optional downloadable cancellation form", async ({ page, request }) => {
   await page.goto("/returns-exchanges");
-  const source = readFileSync("docs/MASTER_PLAN.md", "utf8").split("OFFICIAL POLICY:")[1].split("RETURNS PAGE DESIGN:")[0];
-  const headings = new Set(["RETURNS & EXCHANGES POLICY", "Exchanges", "Refunds & Cancellations", "Faulty or Incorrect Items", "How to Request an Exchange or Return", "Important Information"]);
-  for (const paragraph of source.split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter((text) => text && !headings.has(text))) await expect(page.getByText(paragraph, { exact: true })).toHaveCount(1);
-  await expect(page.locator("#cancellation-form")).toContainText("You do not have to request an exchange first or give a reason");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Returns & Exchanges");
+  await expect(page.locator(".policy-page__intro")).toHaveText("At SEEN ABAYAS, we offer a 14-day return policy from the date you receive your order.");
+  await expect(page.locator("#return-conditions li")).toHaveText([
+    "Unworn, unwashed and in their original condition.",
+    "Free from makeup, perfume, stains and signs of wear.",
+    "Returned with all original tags attached.",
+    "Returned in their original packaging where possible.",
+  ]);
+  await expect(page.locator("#request-return p")).toHaveText([
+    "To request a return, please contact us within 14 days of receiving your order, quoting your order number. You will then have a further 14 days to return your item.",
+    "Return postage costs are the responsibility of the customer unless the item is faulty or incorrect.",
+  ]);
+  await expect(page.locator("#request-return").getByRole("link", { name: "contact us" })).toHaveAttribute("href", "/contact");
+  await expect(page.locator("#refunds p")).toHaveText([
+    "Once your return has been received and inspected, eligible refunds will be issued to your original payment method within the statutory timeframe.",
+    "We reserve the right to make deductions where items have been handled beyond what is necessary to inspect or try them on.",
+    "Nothing in this policy affects your statutory consumer rights.",
+    "Thank you for shopping with SEEN ABAYAS.",
+  ]);
   const form = await request.get("/returns-exchanges/cancellation-form");
   expect(form.status()).toBe(200);
   expect(form.headers()["content-type"]).toContain("text/plain");

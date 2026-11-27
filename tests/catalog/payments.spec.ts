@@ -836,6 +836,55 @@ async function fixedCouponDocument() {
   document.policies={...(document.policies as any),delivery:{...(document.policies as any).delivery,standardChargePence:425}};
   await db.query("update seen_private.site_documents set draft=$1,published=$1 where id",[document]);return document;
 }
+
+test("every checkout path validates and records the product sale price", async () => {
+  await db.exec("alter table auth.users add column email text, add column email_confirmed_at timestamptz");
+  for (const file of [
+    "20261023000200_admin_workspace.sql",
+    "20261023000500_admin_permissions.sql",
+    "20261127000100_product_discounts.sql",
+  ]) {
+    const migration = await readFile(`supabase/migrations/${file}`, "utf8");
+    await db.exec(migration.replace(/^begin;$/m, "").replace(/^commit;$/m, ""));
+  }
+  await db.exec("update public.products set discount_percent = 12.5");
+  const fixed = await fixedCouponDocument();
+  await saveCoupon();
+  const coupon = await couponQuote("SAVE10", 7000);
+  expect(coupon.discountPence).toBe(700);
+
+  const fixedArgs = "'standard',425,'http://localhost:3000'";
+  const paths = [
+    { call: "payment_prepare_order", args: fixedArgs, rest: [], total: 7425 },
+    { call: "payment_prepare_order_v2", args: `${fixedArgs},'live'`, rest: [], total: 7425 },
+    { call: "payment_prepare_order_v3", args: `${fixedArgs},'live',$6,$7,$8`, rest: [], total: 7425 },
+    { call: "payment_prepare_order_v4", args: `${fixedArgs},'live',null,null,$6,'SAVE10',$7`, rest: [fixed.commerce, coupon], total: 6725 },
+  ];
+  for (const path of paths) {
+    await db.exec("savepoint checkout_path");
+    const rest = path.call === "payment_prepare_order_v3"
+      ? await shippingDocument().then(document => [{
+        id: "standard", label: "Tracked 48", carrier: "Royal Mail", source: "royal_mail_olp", serviceCode: "TEST48",
+        carrierCostPence: 425, chargePence: 425, weightInGrams: 500, packageFormat: "SmallParcel", expiresAt: Date.now() + 300000,
+      }, document.shipping, document.commerce])
+      : path.rest;
+    const prepareAtPrice = (price: number) => db.query<{ data: {
+      subtotal_pence: number; total_pence: number; items: { unit_price_pence: number }[];
+    } }>(`select public.${path.call}($1,$2,$3,$4,$5,${path.args}) data`, [
+      requestId, ownerHash, requestHash, details, [{ variant_id: variant, quantity: 1, unit_price_pence: price }], ...rest,
+    ]);
+    await db.exec("savepoint stale_price");
+    await expect(prepareAtPrice(8000)).rejects.toThrow("Prices changed");
+    await db.exec("rollback to savepoint stale_price; release savepoint stale_price");
+    expect((await prepareAtPrice(7000)).rows[0].data).toMatchObject({
+      subtotal_pence: 7000,
+      total_pence: path.total,
+      items: [{ unit_price_pence: 7000 }],
+    });
+    await db.exec("rollback to savepoint checkout_path; release savepoint checkout_path");
+  }
+});
+
 test("FREEDEL is case insensitive, editable, seeded once and private to trusted coupon checks",async()=>{
   expect(await couponQuote(" freedel ")).toMatchObject({code:"FREEDEL",type:"free_delivery",discountPence:0,freeDelivery:true});
   await db.exec("set local role anon");await denied(()=>couponQuote());await denied(()=>db.query("select * from seen_private.checkout_coupon_uses"));await db.exec("reset role");

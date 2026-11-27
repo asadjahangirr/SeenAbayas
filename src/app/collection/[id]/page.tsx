@@ -13,13 +13,13 @@ import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import { PieceCard } from "@/components/collection/piece-card";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
+import { ProductPrice } from "@/components/product/product-price";
 import { SizeGuideTrigger } from "@/components/product/size-guide-trigger";
 import { Reveal } from "@/components/ui/reveal";
 import { store } from "@/config/store";
 import { photographDescriptions, toneByDesign } from "@/data/collection";
 
 import { getStorefrontCatalog } from "@/lib/catalog/server";
-import { formatGbp } from "@/lib/money";
 
 import "../collection.css";
 import "./product.css";
@@ -56,7 +56,7 @@ export default async function PiecePage({ params }: PiecePageProps) {
         <div className="piece-information">
           <p className="eyebrow"><Copy text={"The SEEN Collection"} /></p>
           <h1 id="piece-title"><Copy text={piece.visualLabel} /></h1>
-          {piece.commerce && <p className="piece-price"><Copy text={formatGbp(piece.commerce.pricePence)} /></p>}
+          {piece.commerce && <p className="piece-price"><ProductPrice {...piece.commerce} /></p>}
           <div className="piece-colour"><span><Copy text={"Photographed in"} /></span><span><span className={`piece-colour__swatch piece-colour__swatch--${(piece.tone || toneByDesign[piece.id])?.toLowerCase()}`} aria-hidden="true" /><Copy text={piece.tone || toneByDesign[piece.id]} /></span></div>
           <ProductPurchase key={piece.id} commerce={piece.commerce} />
           <SizeGuideTrigger />

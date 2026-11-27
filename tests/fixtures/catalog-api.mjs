@@ -41,7 +41,7 @@ const server = createServer(async (request, response) => {
   }
   if (request.url === "/rest/v1/rpc/get_storefront_state") return state === "legacy" ? json(404, {code:"PGRST202"}) : json(200, { revision: `test-${state}`, categories: [] });
   if (request.url === "/rest/v1/rpc/get_site_document") return state === "legacy" ? json(404, {code:"PGRST202"}) : json(200, null);
-  if (request.url === "/rest/v1/rpc/get_storefront_catalog_v2") return json(404, {code:"PGRST202"});
+  if (["/rest/v1/rpc/get_storefront_catalog_v3", "/rest/v1/rpc/get_storefront_catalog_v2"].includes(request.url)) return json(404, {code:"PGRST202"});
   if (request.method !== "POST" || request.url !== "/rest/v1/rpc/get_storefront_catalog") return json(404, {});
   if (state === "failure") return json(500, { message: "TEST ONLY private diagnostic DO NOT DISCLOSE" });
   if (state === "invalid") return json(200, [{ ...rows[0], on_hand: 999 }]);

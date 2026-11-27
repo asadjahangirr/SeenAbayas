@@ -50,6 +50,7 @@ import {
 import developmentCatalog from "@/data/development-catalog.json";
 import copyRegistry from "@/data/cms-copy.generated.json";
 import { formatGbp } from "@/lib/money";
+import { maxProductDiscount, salePricePence } from "@/lib/catalog/pricing";
 import { ChangeEmail } from "./change-email";
 import { AccountTeam } from "./account-team";
 import { ConnectionChecks } from "./connection-checks";
@@ -1663,6 +1664,7 @@ function ProductManager({
       name: "",
       description: "",
       price_pence: null as number | null,
+      discount_percent: null as number | null,
       cost_pence: null as number | null,
       status: "published" as "draft" | "published" | "archived",
       details_confirmed: false,
@@ -1702,6 +1704,7 @@ function ProductManager({
         (sample ? photographDescriptions[product.design_reference] : "") ||
         "",
       price_pence: product.price_pence ?? sample?.pricePence ?? null,
+      discount_percent: product.discount_percent || null,
       cost_pence: product.cost_pence,
       status: product.status,
       details_confirmed: product.details_confirmed,
@@ -1799,6 +1802,7 @@ function ProductManager({
     setValidation("");
     const candidate = {
       ...form,
+      discount_percent: form.discount_percent ?? 0,
       details_confirmed: form.status === "published" || form.details_confirmed,
       ...(editing ? { id: editing.id } : {}),
     };
@@ -1834,6 +1838,8 @@ function ProductManager({
   const matchingSelected = matchingIds.filter((id) =>
     selected.includes(id),
   ).length;
+  const regularPrice = form?.price_pence ?? 0;
+  const previewSalePrice = salePricePence(regularPrice, form?.discount_percent ?? 0);
   return (
     <>
       <Panel
@@ -1973,7 +1979,8 @@ function ProductManager({
                 </small>
               </div>
               <span>
-                {p.price_pence ? formatGbp(p.price_pence) : "Price pending"}
+                {p.price_pence ? formatGbp(salePricePence(p.price_pence, p.discount_percent ?? 0)) : "Price pending"}
+                {Boolean(p.discount_percent) && <small> · {p.discount_percent}% off</small>}
               </span>
               <Status>
                 {p.status === "published"
@@ -2085,6 +2092,28 @@ function ProductManager({
                   onChange={(cost_pence) => setForm({ ...form, cost_pence })}
                 />
               </Field>
+              <div>
+                <Field label="Discount (%)">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min={0}
+                    max={maxProductDiscount}
+                    step={0.01}
+                    value={form.discount_percent ?? ""}
+                    aria-describedby="product-discount-help"
+                    onChange={(e) => setForm({
+                      ...form,
+                      discount_percent: e.target.value === "" ? null : e.target.valueAsNumber,
+                    })}
+                  />
+                </Field>
+                <p id="product-discount-help" className="admin-help" aria-live="polite">
+                  {previewSalePrice > 0 && previewSalePrice < regularPrice
+                    ? `Sale price ${formatGbp(previewSalePrice)}`
+                    : "Leave blank or enter 0 to charge the regular price."}
+                </p>
+              </div>
               <Field label="Category">
                 <select
                   value={form.category}

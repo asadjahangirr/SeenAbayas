@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { assetPath, siteDocumentSchema } from "@/lib/cms/model";
+import { maxProductDiscount, salePricePence } from "@/lib/catalog/pricing";
 import { settingsSchema } from "@/lib/policies";
 import { missingShippingSettings } from "@/lib/shipping/settings";
 import type { StoreConnection } from "@/lib/storefront/model";
@@ -56,6 +57,7 @@ export const productSchema = z
     name: short,
     description: z.string().trim().max(2000),
     price_pence: money.nullable(),
+    discount_percent: z.number().min(0).max(maxProductDiscount).multipleOf(0.01).optional(),
     cost_pence: money.nullable(),
     status: z.enum(["draft", "published", "archived"]),
     details_confirmed: z.boolean(),
@@ -80,6 +82,16 @@ export const productSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (value.discount_percent) {
+      const price = value.price_pence;
+      const salePrice = price ? salePricePence(price, value.discount_percent) : 0;
+      if (!price || salePrice < 1 || salePrice >= price)
+        ctx.addIssue({
+          code: "custom",
+          path: ["discount_percent"],
+          message: "Enter a regular price and a discount that reduces it by at least 1p and leaves a sale price of at least 1p.",
+        });
+    }
     const sizes = value.variants.map((v) => v.size_label.toLowerCase());
     if (new Set(sizes).size !== sizes.length)
       ctx.addIssue({ code: "custom", message: "Size labels must be unique." });

@@ -12,6 +12,7 @@ export type CollectionPiece = {
     productId: string;
     description: string;
     pricePence: number;
+    sale?: { regularPricePence: number; discountPercent: number };
     currency: "GBP";
     sizeKind?: "length-inches";
     variants: { id: string; sizeLabel: string; available: boolean }[];

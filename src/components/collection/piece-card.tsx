@@ -7,7 +7,7 @@ import Image from "@/components/cms/image";
 import Link from "@/components/cms/link";
 
 import { pieceHref, toneByDesign, type CollectionPiece } from "@/data/collection";
-import { formatGbp } from "@/lib/money";
+import { ProductPrice } from "@/components/product/product-price";
 
 export function PieceCard({ piece }: { piece: CollectionPiece }) {
   return (
@@ -20,7 +20,7 @@ export function PieceCard({ piece }: { piece: CollectionPiece }) {
           </span>
         </Link>
       </div>
-      <div className="catalog-card__caption"><span><Link className="catalog-card__name" href={pieceHref(piece)} prefetch={false}><Copy text={piece.visualLabel} /></Link><span className="catalog-card__tone"><Copy text={piece.tone || toneByDesign[piece.id]} /><Copy text={" · "} /><Copy text={piece.photos.length} /> <Copy text={piece.photos.length === 1 ? "photograph" : "photographs"} /></span>{piece.commerce && <span className="catalog-card__price"><Copy text={formatGbp(piece.commerce.pricePence)} /></span>}</span><ArrowUpRight size={18} strokeWidth={1.2} aria-hidden="true" /></div>
+      <div className="catalog-card__caption"><span><Link className="catalog-card__name" href={pieceHref(piece)} prefetch={false}><Copy text={piece.visualLabel} /></Link><span className="catalog-card__tone"><Copy text={piece.tone || toneByDesign[piece.id]} /><Copy text={" · "} /><Copy text={piece.photos.length} /> <Copy text={piece.photos.length === 1 ? "photograph" : "photographs"} /></span>{piece.commerce && <span className="catalog-card__price"><ProductPrice {...piece.commerce} /></span>}</span><ArrowUpRight size={18} strokeWidth={1.2} aria-hidden="true" /></div>
     </article>
   );
 }

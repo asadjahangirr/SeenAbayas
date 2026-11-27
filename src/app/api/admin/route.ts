@@ -71,12 +71,18 @@ export async function POST(request: Request) {
       });
     } else if (body.action === "product") {
       const product = productSchema.parse(body.product);
-      result = await client.rpc("admin_save_product", {
+      const args = {
         product,
         expected_updated_at: body.updatedAt
           ? z.iso.datetime({ offset: true }).parse(body.updatedAt)
           : null,
-      });
+      };
+      result = await client.rpc("admin_save_product_v2", args);
+      if (result.error && ["PGRST202", "42883"].includes(result.error.code)) {
+        if (product.discount_percent)
+          throw new AdminError("Apply 20261127000100_product_discounts.sql in Supabase before saving product discounts.", 503);
+        result = await client.rpc("admin_save_product", args);
+      }
     } else if (body.action === "delete-product") {
       result = await client.rpc("admin_delete_product", {
         product_id: z.uuid().parse(body.id),
